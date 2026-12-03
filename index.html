@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle">
+    <label for="theme-toggle">korichneviiy bengal'</label>
+
+    <header>
+        <h1>KNDR</h1>
+        <nav>
+            <ul>
+                <li>Glavnaya</li>
+                <li>Novosti</li>
+                <li>TUT interesno zhest blin</li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="user-profile">
+        <h2>Profil pol'zovatelya</h2>
+        <div class="profile-section">
+            <span class="label-text">Obo mne:</span>
+            <p class="profile-field" data-field="about">Eto mem sayt po severokoreyskim bengal'skim kotam. pomogite ya hochu umeret'</p>
+        </div>
+        <div class="profile-section">
+            <span class="label-text">Gorod:</span>
+            <p class="profile-field" data-field="city">Moskva (v real'nosti), Phen'yan' (v mechtah)</p>
+        </div>
+        <div class="profile-section">
+            <span class="label-text">Professiya:</span>
+            <p class="profile-field" data-field="profession">Krutoy koder, poet, prozaik, i td</p>
+        </div>
+    </section>
+
+    <cite>Chem bezumnee zakonii imperii, tem blizhe ee krah lol</cite>
+    <p>Bla bla bla nu koroche ya hochu mem sayt po KNDR sdelat, voooot</p>
+    <button class="knopka-dlya-testa">Tut mog biit' severokoreyskiy riizhiy kot, no sayt poka ne gotov</button>
+
+    <section>
+        <h2>Pochemu takaya tema lol</h2>
+        <p>u menya biil nebol'shoy giperfiks na KNDR, a schas eto prosto tema (odna iz), chto mne interesna</p>
+    </section>
+
+    <article>
+        <h3>novosti zhest blin kruto</h3>
+        <p>vot takoy kotik dolzhen budet viiskakivat', esli nazhat' na knopochku nya</p>
+        <img src="kr.jpg" alt="kotik">
+        <p>vot takoy vot, da..</p>
+        <time datetime="2026-11-20">20 noyabra blin</time>
+    </article>
+
+    <article>
+        <h3>a cho po KNDR?</h3>
+        <p>nu, ya skoro sobirayus' dobavit' mem kartinki, svyazanniie s KNDR; voobsche, osnovnaya tema etogo sayta eto mem KNDR, no tut i cho-to ser'yoznoe buit</p>
+        <p>chto ya sobirayus' dobavit v koncte konctov:</p>
+        <ul>
+            <li>memasiki s kim chen iinon (fotochki)</li>
+            <li>prosto memasiki po KNDR (VIDEO, MUZIIKA oy kaps)</li>
+            <li>knopochku dlya priziiva kotika iz KNDR</li>
+        </ul>
+    </article>
+
+    <h2>Magaz severokoreyskih kotikov</h2>
+    <article class="produkt">
+        <div class="kartochka-produkta">
+            <img src="C:\Users\admin\Desktop\lol\bl.jpg" alt="snezhniiy-bengal">
+            <div class="produkt-realno">
+                <h3>Kot idealogist chuchhe</h3>
+                <p class="tsena">
+                    888888 ₽
+                    <span class="tooltip-trigger">?</span>
+                    <span class="tooltip-text">TSENA TOLKO V RUBLYAH, NIKAKIH TENGE ILI GRIVEN, TOLKO RUBLI</span>
+                </p>
+                <p>ochen klassniiy krutoy idealogicheski predanniiy chuchhe kotik, porodii snezhniiy bengal</p>
+                <button class="dobav-v-korzinu">nazhmi, chtobii dobavit' v korzinu</button>
+            </div>
+        </div>
+    </article>
+
+    <div class="tabs">
+        <input type="radio" name="tabs" id="tab-desc" checked>
+        <input type="radio" name="tabs" id="tab-specs">
+        <input type="radio" name="tabs" id="tab-reviews">
+
+        <div class="tabs-nav">
+            <label for="tab-desc">Opisanie</label>
+            <label for="tab-specs">Harakteristiki</label>
+            <label for="tab-reviews">Otzyvy</label>
+        </div>
+
+        <div class="tab-panel" id="panel-desc">
+            <p>Ideologicheski vyderzhanniiy kotik. Murlychet gimn pod ugrozoi korma.</p>
+        </div>
+        <div class="tab-panel" id="panel-specs">
+            <p>Poroda: snezhniiy bengal. Ves: 4 kg. Loyal'nost': 1912%.</p>
+        </div>
+        <div class="tab-panel" id="panel-reviews">
+            <p>«Kot otlichno neset sluzhbu. Pyat' zvezd»</p>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const fields = document.querySelectorAll('.profile-field');
+  fields.forEach(field => {
+    field.addEventListener('dblclick', () => {
+      if (field.classList.contains('editing')) return;
+      const currentText = field.textContent;
+      field.classList.add('editing');
+      field.textContent = '';
+      const textarea = document.createElement('textarea');
+      textarea.className = 'edit-input';
+      textarea.value = currentText;
+      textarea.style.height = textarea.scrollHeight + 'px';
+      textarea.addEventListener('input', () => {
+        textarea.style.height = 'auto';
+        textarea.style.height = textarea.scrollHeight + 'px';
+      });
+      textarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          saveChanges(field, textarea);
+        }
+      });
+      textarea.addEventListener('blur', () => {
+        saveChanges(field, textarea);
+      });
+      field.appendChild(textarea);
+      textarea.focus();
+    });
+  });
+
+  function saveChanges(field, textarea) {
+    const newValue = textarea.value.trim() || 'Введите текст...';
+    field.textContent = newValue;
+    field.classList.remove('editing');
+    console.log('Поле ' + field.dataset.field + ' обновлено: ' + newValue);
+  }
+});
+</script>
+
+</body>
+</html>
